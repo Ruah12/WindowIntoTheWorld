@@ -1,0 +1,26 @@
+[agents]
+max_depth = 2
+
+[agents.lead]
+description = "Ведущий агент. Планирование, координация и приёмка выпуска."
+config_file = "agents/lead.toml"
+
+[agents.gameplay]
+description = "Геймдизайн, логика загадок и разработка игрового поля в Phaser."
+config_file = "agents/gameplay.toml"
+
+[agents.artist]
+description = "Пиксельная графика, пейзажи, персонажи и анимация."
+config_file = "agents/artist.toml"
+
+[agents.frontend]
+description = "Веб-интерфейс, управление, адаптивная вёрстка, сохранение и звук."
+config_file = "agents/frontend.toml"
+
+[agents.qa]
+description = "Проверка механики и прохождения, тесты Vitest и Playwright."
+config_file = "agents/qa.toml"
+
+[agents.devops]
+description = "Облачная среда, воспроизводимая сборка и публикация на GitHub Pages."
+config_file = "agents/devops.toml"

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-2 -2 107 19" shape-rendering="crispEdges">
+  <title>Окно в мир</title>
+  <defs>
+    <linearGradient id="light" x2="0%" y2="100%">
+      <stop stop-color="#fffef2"/><stop offset=".17" stop-color="#fffef2"/>
+      <stop offset=".17" stop-color="#fff5cd"/><stop offset=".57" stop-color="#fff5cd"/>
+      <stop offset=".57" stop-color="#ffeaaa"/><stop offset=".83" stop-color="#ffeaaa"/>
+      <stop offset=".83" stop-color="#ffda80"/>
+    </linearGradient>
+    <path id="o" d="M2 0H8V1H9V2H10V10H9V11H8V12H2V11H1V10H0V2H1V1H2Z M3 2V10H7V2Z"/>
+    <g id="word" fill-rule="evenodd">
+      <use xlink:href="#o"/>
+      <path transform="translate(12)" d="M0 0H3V5H5V4H6V2H7V0H10V3H9V5H8V7H9V9H10V12H7V10H6V8H5V7H3V12H0Z"/>
+      <path transform="translate(24)" d="M0 0H3V5H7V0H10V12H7V7H3V12H0Z"/>
+      <use x="36" xlink:href="#o"/>
+      <path transform="translate(52)" d="M0 0H8V1H9V2H10V5H9V7H10V10H9V11H8V12H0Z M3 2V5H7V2Z M3 7V10H7V7Z"/>
+      <path transform="translate(68)" d="M0 0H3V2H4V3H5V5H6V3H7V2H8V0H11V12H8V6H7V8H6V9H5V8H4V6H3V12H0Z"/>
+      <path transform="translate(81)" d="M0 0H3V7H4V5H5V4H6V2H7V0H10V12H7V5H6V7H5V8H4V10H3V12H0Z"/>
+      <path transform="translate(93)" d="M0 0H8V1H9V2H10V6H9V7H8V8H3V12H0Z M3 2V6H7V2Z"/>
+    </g>
+  </defs>
+  <g stroke="#281728" fill="#281728" stroke-width="2.2">
+    <use y="2.2" xlink:href="#word"/>
+    <use y="1.2" xlink:href="#word"/>
+    <use xlink:href="#word"/>
+  </g>
+  <use y="1.65" xlink:href="#word" fill="#9c4426"/>
+  <use y=".85" xlink:href="#word" fill="#d88035"/>
+  <use xlink:href="#word" fill="url(#light)"/>
+</svg>

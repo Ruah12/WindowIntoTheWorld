@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c1121"/>
+    <meta name="description" content="Браузерная аркада о мальчике в красном шарфе. Пройди пять комнат, разгадай тайну пятнадцати картин и найди настоящее окно."/>
+    <title>Окно в мир</title>
+    <link rel="icon" href="./star.svg" />
+    <link rel="preload" as="image" href="./art/window.webp" />
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="play" viewBox="0 0 16 16"><path d="M3 1h2v1h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1H9v2H7v1H5v1H3z"/></symbol>
+        <symbol id="book" viewBox="0 0 20 18"><path fill-rule="evenodd" d="M1 3h2V1h5v1h4V1h5v2h2v12h-6v1h-2v1H9v-1H7v-1H1z M3 3v10h5v1h1V5H8V4H7V3z M17 3h-4v1h-1v1h-1v9h1v-1h5z"/></symbol>
+        <symbol id="speaker" viewBox="0 0 20 20"><path d="M1 7h4V6h1V5h2V3h2v14H8v-2H6v-1H5v-1H1z"/></symbol>
+        <symbol id="waves" viewBox="0 0 20 20"><path d="M12 6h2v2h1v4h-1v2h-2v-2h1V8h-1zM15 3h2v2h1v2h1v6h-1v2h-1v2h-2v-2h1v-2h1V7h-1V5h-1z"/></symbol>
+        <symbol id="mute" viewBox="0 0 20 20"><path d="M12 7h2v2h2V7h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2V9h-2z"/></symbol>
+        <symbol id="expand" viewBox="0 0 20 20"><path d="M2 2h6v2H4v4H2zM12 2h6v6h-2V4h-4zM2 12h2v4h4v2H2zM16 12h2v6h-6v-2h4z"/></symbol>
+        <symbol id="shrink" viewBox="0 0 20 20"><path d="M6 2h2v6H2V6h4zM12 2h2v4h4v2h-6zM2 12h6v6H6v-4H2zM12 12h6v2h-4v4h-2z"/></symbol>
+        <symbol id="bars" viewBox="0 0 20 20"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></symbol>
+        <symbol id="cross" viewBox="0 0 20 20"><path d="M3 3h3v2h2v2h4V5h2V3h3v3h-2v2h-2v4h2v2h2v3h-3v-2h-2v-2H8v2H6v2H3v-3h2v-2h2V8H5V6H3z"/></symbol>
+        <symbol id="arrow" viewBox="0 0 16 16"><path d="M6 1h3v2h2v2h2v2h2v2h-2v2h-2v2H9v2H6v-2h2v-2h2V9H1V7h9V5H8V3H6z"/></symbol>
+      </defs>
+    </svg>
+
+    <main id="landscape">
+      <div class="motes" aria-hidden="true"></div>
+      <div class="birds" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="utilities">
+        <button class="square sound"><svg><use href="#speaker"/><use class="volume" href="#waves"/></svg></button>
+        <button class="square fullscreen"><svg><use href="#expand"/></svg></button>
+      </div>
+      <section id="home">
+        <h1><img src="./art/title.svg" alt="Окно в мир" /><img class="ornament" src="./art/ornament.svg" alt="" /></h1>
+        <nav class="menu" aria-label="Главное меню">
+          <button id="start" class="primary"><svg><use href="#play"/></svg><span>Начать игру</span></button>
+          <button id="new-game" hidden>Новая игра</button>
+          <button id="help"><svg><use href="#book"/></svg>Как играть</button>
+        </nav>
+      </section>
+      <section id="ending" hidden>
+        <h2>Окно найдено</h2>
+        <p>За рамой шелестит листва.<br>Впервые ты чувствуешь ветер.</p>
+        <nav class="menu" aria-label="Финал">
+          <button class="primary" id="replay">Играть снова</button>
+          <button class="back">В меню</button>
+        </nav>
+      </section>
+      <p id="error" role="alert" hidden>Не удалось загрузить игру. Проверь подключение и попробуй снова.</p>
+    </main>
+
+    <main id="game" hidden>
+      <div class="stage">
+        <div id="world" role="img" aria-label="Галерея с тремя картинами и выходом справа"></div>
+        <div class="hud">
+          <section id="progress">
+            <span id="room-index"></span>
+            <span id="room-name"></span>
+          </section>
+          <p id="hint" role="status" hidden></p>
+          <div id="stars" role="img" data-count="0" aria-label="0 из 3 звёзд">
+            <img src="./star.svg" alt="" /><img src="./star.svg" alt="" /><img src="./star.svg" alt="" />
+          </div>
+          <button id="pause" class="square" title="Пауза" aria-label="Пауза"><svg><use href="#bars"/></svg></button>
+        </div>
+        <div class="keys" aria-hidden="true">
+          <span><kbd>←</kbd> <kbd>→</kbd> Движение</span>
+          <span><kbd>Пробел</kbd> Прыжок</span>
+          <span><kbd>E</kbd> Действие</span>
+        </div>
+      </div>
+      <div id="touch">
+        <button class="square" data-key="left" aria-label="Влево"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+        <button class="square" data-key="right" aria-label="Вправо"><svg><use href="#arrow"/></svg></button>
+        <button class="square primary" data-key="action" aria-label="Действие">E</button>
+        <button class="square" data-key="jump" aria-label="Прыжок"><svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></button>
+      </div>
+    </main>
+    <dialog id="rules" aria-labelledby="rules-title">
+      <button aria-label="Закрыть" class="square close" autofocus><svg><use href="#cross"/></svg></button>
+      <h2 id="rules-title">Как играть</h2>
+      <p>Найди настоящее окно за пятью залами галереи.</p>
+      <p>В каждом зале три картины. Следуй подсказкам и осматривай картины по порядку. Собери три звезды и войди в сияющий проход справа.</p>
+      <dl>
+        <dt>Движение</dt><dd><kbd>←</kbd> <kbd>→</kbd> или <kbd>A</kbd> <kbd>D</kbd></dd>
+        <dt>Прыжок</dt><dd><kbd>↑</kbd> <kbd>W</kbd> <kbd>Пробел</kbd></dd>
+        <dt>Действие</dt><dd><kbd>E</kbd> или <kbd>Enter</kbd></dd>
+        <dt>Пауза</dt><dd><kbd>Esc</kbd></dd>
+      </dl>
+      <p class="mobile">Используй стрелки на экране для движения и прыжка. Нажми E рядом с картиной или проходом.</p>
+      <button class="primary" id="understood">Понятно</button>
+    </dialog>
+    <dialog id="paused" aria-labelledby="paused-title">
+      <h2 id="paused-title">Пауза</h2>
+      <button class="primary" id="resume" autofocus><svg><use href="#play"/></svg>Продолжить</button>
+      <button id="read-help"><svg><use href="#book"/></svg>Как играть</button>
+      <button class="back">В меню</button>
+      <div class="utilities">
+        <button class="square sound"><svg><use href="#speaker"/><use class="volume" href="#waves"/></svg></button>
+        <button class="square fullscreen"><svg><use href="#expand"/></svg></button>
+      </div>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Новая игра</h2>
+      <p>Сохранённая комната будет забыта. Начать сначала?</p>
+      <button class="primary" id="restart">Начать сначала</button>
+      <button id="cancel" autofocus>Отмена</button>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
